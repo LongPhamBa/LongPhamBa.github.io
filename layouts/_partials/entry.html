@@ -1,0 +1,9 @@
+{{ $full := .full }}
+{{ with .record }}
+<div class="entry">
+  <div><strong>{{ .title }}</strong><p>{{ .line }}</p>
+    {{ if $full }}{{ with .detail }}<p>{{ . }}</p>{{ end }}{{ with .cpa }}<p>CPA: {{ . }}</p>{{ end }}{{ end }}
+  </div>
+  <span>{{ .period }}</span>
+</div>
+{{ end }}

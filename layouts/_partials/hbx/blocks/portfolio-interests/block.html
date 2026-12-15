@@ -1,0 +1,8 @@
+<div class="frame interests">
+  <h2>Research interests</h2>
+  <div class="directions">
+    {{ range $i, $dir := (site.GetPage "/research").Params.directions }}
+      <a href="/research/#{{ .id }}"><span class="num">0{{ add $i 1 }}</span><h3>{{ .short }}</h3><p>{{ .preview }}</p></a>
+    {{ end }}
+  </div>
+</div>

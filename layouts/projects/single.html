@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="paper project" data-pagefind-body>
+  <a href="/projects/">← Projects</a>
+  <p class="label">{{ .Params.area }} · {{ .Params.status }}</p>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Params.summary }}</p>
+  {{ with .Params.sources }}<div class="sources">{{ partial "sources.html" $ }}</div>{{ end }}
+  {{ with .Params.thumbnail }}
+    <figure><img width="1200" height="675" src="{{ . }}" alt="{{ $.Params.thumb_alt | default $.Params.alt }}">
+      <figcaption>{{ if eq . "figure.svg" }}{{ $.Params.caption }}{{ else }}{{ $.Params.credit }}{{ end }}</figcaption></figure>
+  {{ end }}
+  {{ .Content }}
+  {{ with .Params.related }}{{ with site.GetPage . }}<div class="sources"><a href="{{ .RelPermalink }}">{{ .Title }} →</a></div>{{ end }}{{ end }}
+</article>
+{{ end }}

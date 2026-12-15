@@ -67,3 +67,7 @@ Desktop.ini
 
 *.log
 npm-debug.log*
+
+# Local review artifacts and original portrait
+.local/
+/Ảnh thẻ.png

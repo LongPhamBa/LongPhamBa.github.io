@@ -1,0 +1,13 @@
+{{ $me := hugo.Data.authors.me }}
+<div class="intro" data-pagefind-body>
+  <div class="frame profile-grid">
+    <div class="portrait">
+      {{ $photo := (resources.Get "media/authors/me.png").Fill "480x480 Center webp q91" }}
+      <img src="{{ $photo.RelPermalink }}" alt="Portrait of {{ $me.name.display }}" width="184" height="184" fetchpriority="high">
+    </div>
+    <div class="identity"><h1>{{ $me.name.display }}</h1><p>{{ $me.role }}</p></div>
+    <div class="bio">{{ $me.bio | markdownify }}</div>
+    <div class="contact">{{ partial "contact.html" . }}</div>
+    <div class="paths"><a href="#selected">Explore my work →</a><a href="/cv/">View CV</a></div>
+  </div>
+</div>

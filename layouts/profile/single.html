@@ -1,0 +1,27 @@
+{{ define "main" }}
+<article class="paper {{ if .Params.directions }}research{{ else }}cv{{ end }}" data-pagefind-body>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ if .Params.directions }}
+    {{ range $i, $dir := .Params.directions }}
+      <section class="direction" id="{{ .id }}">
+        <span class="num">0{{ add $i 1 }}</span>
+        <div><h2>{{ .title }}</h2><p>{{ .body }}</p>
+        <div class="sources">{{ range .projects }}{{ with site.GetPage (printf "/projects/%s" .) }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}{{ end }}</div></div>
+      </section>
+    {{ end }}
+  {{ else }}
+    <div class="cv-name"><strong>{{ hugo.Data.authors.me.name.display }}</strong>{{ partial "contact.html" . }}</div>
+    {{ range hugo.Data.background.entries }}
+      <section><h2>{{ .heading }}</h2>{{ partial "entry.html" (dict "record" . "full" true) }}</section>
+    {{ end }}
+    <section class="awards"><h2>Selected honors</h2>{{ range hugo.Data.background.honors }}{{ partial "entry.html" (dict "record" .) }}{{ end }}</section>
+    <section><h2>Selected projects</h2>
+      <ul>{{ range .Params.selected }}{{ with site.GetPage (printf "/projects/%s" .) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul>
+    </section>
+    <section><h2>Technical skills</h2>
+      <dl>{{ range hugo.Data.background.skills }}<dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd>{{ end }}</dl>
+    </section>
+  {{ end }}
+</article>
+{{ end }}

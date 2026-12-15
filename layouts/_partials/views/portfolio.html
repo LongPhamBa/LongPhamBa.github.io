@@ -1,0 +1,14 @@
+{{ with .item }}
+<article class="work">
+  {{ with .Params.thumbnail }}
+    <a href="{{ $.item.RelPermalink }}" class="visual" tabindex="-1" aria-hidden="true">
+      <img width="1200" height="675" loading="lazy" src="{{ $.item.RelPermalink }}{{ . }}" alt="{{ $.item.Params.thumb_alt | default $.item.Params.alt }}">
+    </a>
+    <p class="caption">{{ $.item.Params.credit }}</p>
+  {{ end }}
+  <p class="label">{{ .Params.area }} · {{ .Params.status }}</p>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Params.summary }}</p>
+  <div class="sources"><a href="{{ .RelPermalink }}" aria-label="Details for {{ .Title }}">Details →</a>{{ partial "sources.html" . }}</div>
+</article>
+{{ end }}

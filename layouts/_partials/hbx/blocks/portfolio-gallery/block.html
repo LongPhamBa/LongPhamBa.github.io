@@ -1,0 +1,14 @@
+<div class="frame gallery" data-pagefind-body>
+  <h1>{{ .wcPage.Title }}</h1>
+  {{ $projects := .wcPage.RegularPages.ByWeight }}
+  {{ range .wcBlock.content.groups }}
+    <section id="{{ anchorize . }}">
+      <h2>{{ . }}</h2>
+      <div class="work-list">
+        {{ range where $projects "Params.category" . }}
+          {{ partial "views/portfolio.html" (dict "item" .) }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>

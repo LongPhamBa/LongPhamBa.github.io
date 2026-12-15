@@ -4,9 +4,9 @@
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
 # Website name (set in params.yaml under hugoblox.branding.name)
-title: ''
+title: 'Ba Long Pham'
 # Website URL
-baseURL: 'https://example.com/'
+baseURL: 'https://longphamba.github.io/'
 
 ############################
 ## LANGUAGE
@@ -22,6 +22,11 @@ removePathAccents: true
 ############################
 
 cascade:
+  - target:
+      kind: page
+    params:
+      image:
+        filename: sharing.png
   - target:
       path: /slides/**
       kind: page
@@ -63,3 +68,5 @@ security:
   _merge: deep
 sitemap:
   _merge: deep
+
+disableKinds: [taxonomy, term]

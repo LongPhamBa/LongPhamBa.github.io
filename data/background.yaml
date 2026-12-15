@@ -1,0 +1,32 @@
+entries:
+  - heading: Education
+    title: Hanoi University of Science and Technology (HUST)
+    line: Mechatronics Engineering — Talent Program
+    detail: School of Mechanical Engineering
+    cpa: "3.61/4.00"
+    period: 2023–Present
+  - heading: Research affiliation
+    title: AI-Robotics Research Group (AIR), HUST
+    line: Member
+    period: 2025–Present
+  - heading: Experience
+    title: GELEX Industries
+    line: Intern
+    period: Mar 2026–Present
+honors:
+  - title: Third Prize · Hydraulics
+    line: 36th National Mechanics Olympiad
+    period: "2026"
+  - title: Academic Encouragement Scholarship
+    line: Excellent category · HUST, semesters 2025.2 and 2025.1
+    period: "2026"
+  - title: Second Prize · Engineering Mechanics
+    line: 35th National Mechanics Olympiad
+    period: "2025"
+skills:
+  - [Programming, "Python, C, C++"]
+  - [Machine learning, "PyTorch, LeRobot"]
+  - [Robotics & simulation, "MuJoCo, Isaac Sim, MATLAB, Maple"]
+  - [Embedded systems & interfaces, "Arduino, Qt"]
+  - [Industrial automation, "Siemens TIA Portal, WinCC Unified, Factory I/O"]
+  - [Mechanical design, "Siemens NX, SolidWorks, AutoCAD"]

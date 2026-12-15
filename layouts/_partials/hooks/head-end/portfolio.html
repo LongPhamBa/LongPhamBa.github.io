@@ -1,0 +1,17 @@
+{{ $css := resources.Get "portfolio.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('nav-toggle')
+  if (toggle) {
+    toggle.setAttribute('aria-label', 'Show navigation')
+    toggle.setAttribute('aria-controls', 'nav-menu')
+  }
+  const section = [...document.querySelectorAll('#nav-menu a')].find(link =>
+    link.pathname === location.pathname || (link.pathname !== '/' && location.pathname.startsWith(link.pathname)))
+  if (section) {
+    section.classList.add('active')
+    section.setAttribute('aria-current', section.pathname === location.pathname ? 'page' : 'location')
+  }
+})
+</script>

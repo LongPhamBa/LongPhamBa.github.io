@@ -1,22 +1,12 @@
 ---
-title: 'Projects'
-date: 2024-05-19
+title: Projects
+summary: Ongoing robotics research, simulation studies and engineering projects in perception, industrial automation and control.
 type: landing
-
-# Page sections
 sections:
-  - block: collection
+  - block: portfolio-gallery
+    id: gallery
     content:
-      title: Selected Projects
-      text: I enjoy making things. Here are a selection of projects that I have worked on over the years.
-      filters:
-        folders:
-          - projects
+      groups: [Research & Robotics, Engineering Projects, Resources]
     design:
-      view: article-grid
-      fill_image: false
-      columns: 3
-      show_date: false
-      show_read_time: false
-      show_read_more: false
+      spacing: {padding: [0, 0, 0, 0]}
 ---

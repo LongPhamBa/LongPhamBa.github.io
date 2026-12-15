@@ -1,0 +1,8 @@
+<div class="frame history">
+  <section><h2>Background & experience</h2>
+    {{ range hugo.Data.background.entries }}{{ partial "entry.html" (dict "record" .) }}{{ end }}
+  </section>
+  <section class="awards"><h2>Selected honors</h2>
+    {{ range hugo.Data.background.honors }}{{ partial "entry.html" (dict "record" .) }}{{ end }}
+  </section>
+</div>

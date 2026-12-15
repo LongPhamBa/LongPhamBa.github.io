@@ -1,0 +1,19 @@
+<div class="trace" hidden>
+<label for="time">Sample time (seconds)</label>
+<input type="range" min="0" max="290" value="120" id="time" aria-describedby="reading">
+<output id="reading" for="time"></output>
+</div>
+<script>
+fetch('trace.json').then(r=>r.json()).then(rows=>{
+  const input=document.querySelector('#time')
+  function show(){
+    const [x,y,z,phase]=rows[input.value]
+    const t=(input.value/20).toFixed(2)
+    input.setAttribute('aria-valuetext',t+' seconds')
+    document.querySelector('#reading').textContent=t+' s · '+phase+' · XYZ ('+[x,y,z].join(', ')+') mm'
+  }
+  input.addEventListener('input',show)
+  show()
+  input.parentNode.hidden=false
+})
+</script>
